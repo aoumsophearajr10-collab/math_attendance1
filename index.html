@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ប្រព័ន្ធគ្រប់គ្រងវត្តមានសិស្ស</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loginView" class="login-page">
+  <div class="login-box">
+    <h2>ប្រព័ន្ធគ្រប់គ្រងវត្តមានសិស្ស</h2>
+    <p>សូមចូលប្រើប្រាស់ប្រព័ន្ធ</p>
+    <form id="loginForm">
+      <input id="username" placeholder="ឈ្មោះអ្នកប្រើប្រាស់" required>
+      <input id="password" type="password" placeholder="ពាក្យសម្ងាត់" required>
+      <button type="submit">ចូលប្រើប្រាស់</button>
+      <p id="loginError" class="error"></p>
+    </form>
+    <small>គណនីសាកល្បង៖ admin / 1234</small>
+  </div>
+</div>
+
+<div id="appView" class="container" style="display:none">
+
+  <aside class="menu">
+    <h2>🎓 គ្រប់គ្រងសិស្ស</h2>
+    <button onclick="showPage('dashboard')">🏠 ទំព័រដើម</button>
+    <button onclick="showPage('students')">👨‍🎓 គ្រប់គ្រងសិស្ស</button>
+    <button onclick="showPage('attendance')">📝 កត់វត្តមាន</button>
+    <button onclick="showPage('report')">📊 របាយការណ៍</button>
+    <button onclick="logout()">🚪 ចាកចេញ</button>
+  </aside>
+
+  <main class="main">
+    <header>
+      <h2 id="pageTitle">ទំព័រដើម</h2>
+      <span id="todayLabel"></span>
+    </header>
+
+    <section id="dashboard">
+      <h3>សង្ខេបព័ត៌មានសិស្ស</h3>
+      <div class="stats">
+        <div class="stat-card">
+          <h3>ចំនួនសិស្ស</h3>
+          <h1 id="total">0</h1>
+        </div>
+        <div class="stat-card">
+          <h3>មករៀន</h3>
+          <h1 id="presentTotal">0</h1>
+        </div>
+        <div class="stat-card">
+          <h3>អវត្តមាន</h3>
+          <h1 id="absentTotal">0</h1>
+        </div>
+        <div class="stat-card">
+          <h3>មកយឺត</h3>
+          <h1 id="lateTotal">0</h1>
+        </div>
+      </div>
+      <h3>ព័ត៌មានប្រព័ន្ធ</h3>
+      <p>សូមស្វាគមន៍មកកាន់ប្រព័ន្ធគ្រប់គ្រងវត្តមានសិស្ស។</p>
+    </section>
+
+    <section id="students" style="display:none">
+      <h3>បន្ថែមសិស្សថ្មី</h3>
+      <input id="studentId" placeholder="លេខសម្គាល់សិស្ស">
+      <input id="studentName" placeholder="ឈ្មោះសិស្ស">
+      <input id="studentClass" placeholder="ថ្នាក់">
+      <button id="studentSaveBtn" onclick="addStudent()">បន្ថែមសិស្ស</button>
+      <button id="cancelEditBtn" class="secondary" onclick="cancelEdit()" style="display:none">បោះបង់</button>
+
+      <h3>បញ្ជីឈ្មោះសិស្ស</h3>
+      <input id="searchStudent" placeholder="ស្វែងរកសិស្ស..." oninput="renderStudents()">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>លេខសម្គាល់</th>
+              <th>ឈ្មោះ</th>
+              <th>ថ្នាក់</th>
+              <th>សកម្មភាព</th>
+            </tr>
+          </thead>
+          <tbody id="studentList"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="attendance" style="display:none">
+      <h3>កត់ត្រាវត្តមានសិស្ស</h3>
+      <label>កាលបរិច្ឆេទ៖</label>
+      <input type="date" id="attDate">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>លេខសម្គាល់</th>
+              <th>ឈ្មោះ</th>
+              <th>ថ្នាក់</th>
+              <th>វត្តមាន</th>
+            </tr>
+          </thead>
+          <tbody id="attendanceList"></tbody>
+        </table>
+      </div>
+      <button onclick="saveAttendance()">រក្សាទុកវត្តមាន</button>
+    </section>
+
+    <section id="report" style="display:none">
+      <h3>របាយការណ៍ប្រចាំខែ</h3>
+      <label>ជ្រើសរើសខែ៖</label>
+      <input type="month" id="reportMonth">
+      <button onclick="renderReport()">បង្ហាញរបាយការណ៍</button>
+      <button onclick="exportCSV()">ទាញយក Excel (CSV)</button>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>កាលបរិច្ឆេទ</th>
+              <th>លេខសម្គាល់</th>
+              <th>ឈ្មោះ</th>
+              <th>ថ្នាក់</th>
+              <th>វត្តមាន</th>
+            </tr>
+          </thead>
+          <tbody id="reportList"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
